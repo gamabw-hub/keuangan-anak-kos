@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keuangan Anak Kos</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="top">
+    <div class="profile">
+      <label class="avatar">
+        <img id="fotoProfil" src="https://via.placeholder.com/150">
+        <input type="file" id="fotoInput" accept="image/*">
+      </label>
+      <input id="namaUser" placeholder="Nama Kamu">
+    </div>
+    <button class="dark-btn" onclick="toggleDark()">🌙</button>
+  </header>
+
+  <!-- FORM -->
+  <section class="card">
+    <h3>Tambah Transaksi</h3>
+    <select id="tipe">
+      <option value="pemasukan">Pemasukan</option>
+      <option value="pengeluaran">Pengeluaran</option>
+    </select>
+    <input id="jumlah" type="number" placeholder="Jumlah (Rp)">
+    <input id="keterangan" placeholder="Keterangan">
+    <input id="tanggal" type="date">
+    <button onclick="tambahData()">Tambah</button>
+  </section>
+
+  <!-- RINGKASAN -->
+  <section class="summary">
+    <div class="box green">
+      <small>Pemasukan</small>
+      <span id="totalMasuk">Rp 0</span>
+    </div>
+    <div class="box red">
+      <small>Pengeluaran</small>
+      <span id="totalKeluar">Rp 0</span>
+    </div>
+    <div class="box blue">
+  <small>Saldo</small>
+  <span id="saldo">Rp 0</span>
+    </div>
+ </section>
+
+  <!-- GRAFIK BULANAN -->
+  <section class="card">
+    <h3>Saldo Per Bulan</h3>
+    <canvas id="chartBulanan"></canvas>
+  </section>
+
+  <!-- GRAFIK HARIAN -->
+  <section class="card">
+    <h3>Pengeluaran Per Hari</h3>
+    <canvas id="chartHarian"></canvas>
+  </section>
+
+  <!-- RIWAYAT -->
+  <section class="card">
+    <h3>Riwayat Transaksi</h3>
+    <ul id="riwayat"></ul>
+    <button class="danger" onclick="clearData()">Hapus Semua Data</button>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
