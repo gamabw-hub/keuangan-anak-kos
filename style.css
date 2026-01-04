@@ -2,6 +2,10 @@
   --bg: #f3f4f6;
   --card: #ffffff;
   --text: #111827;
+  --primary: #6366f1;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --info: #3b82f6;
 }
 
 body.dark {
@@ -13,6 +17,7 @@ body.dark {
 * {
   box-sizing: border-box;
   font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
 }
 
 body {
@@ -27,11 +32,12 @@ body {
   padding: 16px;
 }
 
-/* HEADER */
+/* ================= HEADER ================= */
 .top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 15px;
 }
 
 .profile {
@@ -46,6 +52,12 @@ body {
   display: block;
   margin: auto;
   cursor: pointer;
+  border: 3px solid var(--primary);
+  transition: transform 0.3s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.1);
 }
 
 .avatar img {
@@ -64,19 +76,23 @@ body {
   color: var(--text);
   text-align: center;
   font-size: 16px;
+  font-weight: 600;
+  margin-top: 6px;
 }
 
-/* CARD */
+/* ================= CARD ================= */
 .card {
   background: var(--card);
   border-radius: 18px;
-  padding: 15px;
+  padding: 20px;
   margin-top: 15px;
-  box-shadow: 0 8px 25px rgba(0,0,0,.08);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
 }
 
 .card h3 {
   margin-top: 0;
+  margin-bottom: 15px;
+  color: var(--primary);
 }
 
 .card input,
@@ -84,31 +100,39 @@ body {
 .card button {
   width: 100%;
   margin-top: 8px;
-  padding: 10px;
+  padding: 12px;
   border-radius: 12px;
   border: 1px solid #ccc;
+  font-size: 14px;
 }
 
-/* BUTTON */
-button {
-  background: #6366f1;
+.card button {
+  background: var(--primary);
   color: white;
-  border: none;
   font-weight: 600;
   cursor: pointer;
 }
 
-.dark-btn {
+.card button:hover {
+  background: #4f46e5;
+}
+
+button.dark-btn {
   width: 40px;
   height: 40px;
   border-radius: 50%;
 }
 
-.danger {
-  background: #ef4444;
+button.danger {
+  background: var(--danger);
+  width: 100%;
 }
 
-/* SUMMARY */
+button.danger:hover {
+  background: #b91c1c;
+}
+
+/* ================= SUMMARY ================= */
 .summary {
   display: flex;
   gap: 10px;
@@ -117,10 +141,17 @@ button {
 
 .box {
   flex: 1;
-  padding: 12px;
+  padding: 15px;
   border-radius: 14px;
-  background: var(--card);
   text-align: center;
+  background: var(--card);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  cursor: default;
+  transition: transform 0.3s ease;
+}
+
+.box:hover {
+  transform: translateY(-4px);
 }
 
 .box small {
@@ -136,18 +167,45 @@ button {
   font-weight: 600;
 }
 
+.green span { color: var(--success); }
+.red span { color: var(--danger); }
+.blue span { color: var(--info); }
 
-.green span { color: #22c55e; }
-.red span { color: #ef4444; }
-.blue span { color: #3b82f6; }
-
-/* RIWAYAT */
+/* ================= RIWAYAT ================= */
 ul {
   list-style: none;
   padding: 0;
+  max-height: 250px;
+  overflow-y: auto;
 }
 
 li {
-  border-bottom: 1px solid #ddd;
-  padding: 8px 0;
+  border-left: 4px solid transparent;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--bg);
+  transition: all 0.3s ease;
+}
+
+li:hover {
+  background: rgba(99,102,241,0.05);
+}
+
+li b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ================= INPUT & BUTTON RESPONSIVE ================= */
+@media(max-width: 450px) {
+  .summary {
+    flex-direction: column;
+  }
+
+  .card input,
+  .card select,
+  .card button {
+    font-size: 13px;
+  }
 }
